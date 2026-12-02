@@ -25,37 +25,45 @@
         };
 
         lower_layer {
-            // | `     | F1  | F2  | F3  | F4   | F5  |             | F6 | F7 | F8 | F9 | F10  | F11   |
-            // | BTCLR | BT1 | BT2 | BT3 | BT4  | BT5 |             |    |    |    |    |      | F12   |
-            // | CTRL  |     |     |     |      |     |             |    |    |    |    |      |       |
-            // | SHIFT |     |     |     |      |     |     |       |    |    |    |    | BSLH | SHIFT |
-            //                     | ALT | CAPS |     | SPC | ENTER |    |    |    |
+            // | `     | F1  | F2  | F3  | F4   | F5  |             | F6 | F7 | F8    | F9 | F10  | F11   |
+            // |       | BT1 | BT2 | BT3 | BT4  | BT5 |             |    |    |       |    |      | F12   |
+            // | CTRL  |     |     |     |      |     |             |    |    |       |    |      |       |
+            // | SHIFT |     |     |     |      |     |     |       |    |    |       |    | BSLH | SHIFT |
+            //                     | ALT | CAPS |     | SPC | ENTER |    |    | BTCLR |
             bindings = <
-                &kp GRAVE   &kp F1        &kp F2        &kp F3        &kp F4        &kp F5                            &kp F6  &kp F7  &kp F8  &kp F9  &kp F10   &kp F11
-                &bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                      &trans  &trans  &trans  &trans  &trans    &kp F12
-                &kp LCTRL   &trans        &trans        &trans        &trans        &trans                            &trans  &trans  &trans  &trans  &trans    &trans
-                &kp LSHFT   &trans        &trans        &trans        &trans        &trans        &trans     &trans   &trans  &trans  &trans  &trans  &kp BSLH  &kp RSHFT
-                                                        &kp LALT      &kp CAPS      &trans        &kp SPACE  &kp RET  &trans  &trans  &trans
+                &kp GRAVE  &kp F1        &kp F2        &kp F3        &kp F4        &kp F5                            &kp F6  &kp F7  &kp F8      &kp F9  &kp F10   &kp F11
+                &trans     &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                      &trans  &trans  &trans      &trans  &trans    &kp F12
+                &kp LCTRL  &trans        &trans        &trans        &trans        &trans                            &trans  &trans  &trans      &trans  &trans    &trans
+                &kp LSHFT  &trans        &trans        &trans        &trans        &trans        &trans     &trans   &trans  &trans  &trans      &trans  &kp BSLH  &kp RSHFT
+                                                       &kp LALT      &kp CAPS      &trans        &kp SPACE  &kp RET  &trans  &trans  &bt BT_CLR
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
         };
 
         raise_layer {
-            // |       |   |   |     |   |   |             |   | PREV | C_PLAY | NEXT  | C_MUTE | VOL-  |
-            // |       |   |   |     |   |   |             |   |      | UP     |       |        | VOL+  |
-            // | CTRL  |   |   |     |   |   |             |   | LEFT | DOWN   | RIGHT |        |       |
-            // | SHIFT |   |   |     |   |   |     |       |   |      |        |       |        | SHIFT |
-            //                 | ALT |   |   | SPC | ENTER |   |      |        |
+            // |       |   |   |     |   |   |             |   | PREV | PLAY | NEXT  | C_MUTE | VOL-  |
+            // |       |   |   |     |   |   |             |   | HOME | UP   | END   | PG_UP  | VOL+  |
+            // | CTRL  |   |   |     |   |   |             |   | LEFT | DOWN | RIGHT | PG_DN  |       |
+            // | SHIFT |   |   |     |   |   |     |       |   |      |      |       |        | SHIFT |
+            //                 | ALT |   |   | SPC | ENTER |   |      |      |
             bindings = <
-                &trans     &trans  &trans  &trans    &trans  &trans                      &trans  &kp C_PREV  &kp C_PLAY  &kp C_NEXT  &kp C_MUTE  &kp C_VOL_DN
-                &trans     &trans  &trans  &trans    &trans  &trans                      &trans  &trans      &kp UP      &trans      &trans      &kp C_VOL_UP
-                &kp LCTRL  &trans  &trans  &trans    &trans  &trans                      &trans  &kp LEFT    &kp DOWN    &kp RIGHT   &trans      &trans
-                &kp LSHFT  &trans  &trans  &trans    &trans  &trans  &trans     &trans   &trans  &trans      &trans      &trans      &trans      &kp RSHFT
+                &trans     &trans  &trans  &trans    &trans  &trans                      &trans  &kp C_PREV  &kp C_PP  &kp C_NEXT  &kp C_MUTE  &kp C_VOL_DN
+                &trans     &trans  &trans  &trans    &trans  &trans                      &trans  &kp HOME    &kp UP    &kp END     &kp PG_UP   &kp C_VOL_UP
+                &kp LCTRL  &trans  &trans  &trans    &trans  &trans                      &trans  &kp LEFT    &kp DOWN  &kp RIGHT   &kp PG_DN   &trans
+                &kp LSHFT  &trans  &trans  &trans    &trans  &trans  &trans     &trans   &trans  &trans      &trans    &trans      &trans      &kp RSHFT
                                            &kp LALT  &trans  &trans  &kp SPACE  &kp RET  &trans  &trans      &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+        };
+
+        extra_1 {
+            status = "reserved";
+        };
+
+        extra_2 {
+            status = "reserved";
         };
     };
 };
